@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Advisory Group — Strategic Consulting Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #09090B;
+    --deep: #111113;
+    --surface: #18181B;
+    --surface2: #222226;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-dim2: rgba(201,168,76,0.08);
+    --ivory: #F5F0E8;
+    --ivory-dim: rgba(245,240,232,0.7);
+    --ivory-dimmer: rgba(245,240,232,0.45);
+    --text: #E8E3D8;
+    --muted: rgba(232,227,216,0.55);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --nav-h: 76px;
+    --r: 6px;
+    --r-lg: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--black);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(9,9,11,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    font-size: 1rem; color: var(--black); font-weight: 700;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.875rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    border: none; border-radius: var(--r);
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--ivory); border-radius: 2px; transition: 0.3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--deep); border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%; z-index: 999;
+    flex-direction: column; gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 1.1rem; color: var(--muted); text-decoration: none; cursor: pointer;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
+
+  /* ── SHARED LAYOUT ── */
+  section { padding: 6rem 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.15; }
+
+  .section-title {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    color: var(--ivory);
+    margin-bottom: 1.25rem;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 560px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 4rem; }
+
+  .gold { color: var(--gold); }
+  .italic { font-style: italic; }
+
+  .divider { height: 1px; background: var(--border); margin: 0 5%; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.85rem 2rem;
+    background: var(--gold); color: var(--black);
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    border: none; border-radius: var(--r); cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.85rem 2rem;
+    background: transparent; color: var(--ivory);
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    border: 1px solid var(--border2); border-radius: var(--r); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+
+  /* ═══════════════════════════════════════
+     HOME PAGE
+  ═══════════════════════════════════════ */
+
+  /* Hero */
+  #home { padding-top: 0; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 5%; padding-top: var(--nav-h);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 80% at 15% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,168,76,0.35);
+    background: var(--gold-dim2);
+    color: var(--gold);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .hero-badge::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--ivory);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .hero-scroll::after {
+    content: ''; display: block;
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* Stats Bar */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 3rem 5%;
+  }
+  .stats-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--serif); font-size: 3rem; font-weight: 600;
+    color: var(--gold); display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.85rem; color: var(--muted);
+    letter-spacing: 0.05em; margin-top: 0.5rem; display: block;
+  }
+
+  /* Services Preview */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2.2rem;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--gold-dim);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+  .service-card h3 {
+    font-size: 1.35rem; color: var(--ivory);
+    margin-bottom: 0.75rem; line-height: 1.25;
+  }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* Testimonials */
+  .testimonials-section { background: var(--deep); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1.2rem; }
+  .testimonial-text { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--ivory-dim); line-height: 1.7; margin-bottom: 1.5rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 600; color: var(--black);
+    background: var(--gold); flex-shrink: 0;
+  }
+  .author-name { font-size: 0.9rem; font-weight: 600; color: var(--ivory); }
+  .author-role { font-size: 0.8rem; color: var(--muted); }
+
+  /* CTA Banner */
+  .cta-section {
+    background: var(--gold-dim2);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 5rem 5%;
+    text-align: center;
+  }
+  .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--ivory); margin-bottom: 1rem; }
+  .cta-section p { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
+
+  /* Clients / Logos */
+  .clients-section { padding: 4rem 5%; }
+  .clients-label {
+    text-align: center; font-size: 0.78rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 2.5rem;
+  }
+  .clients-grid {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 3rem 4rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .client-logo {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 600;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    cursor: default;
+  }
+  .client-logo:hover { color: rgba(245,240,232,0.6); }
+
+  /* ═══════════════════════════════════════
+     ABOUT PAGE
+  ═══════════════════════════════════════ */
+
+  .about-hero {
+    padding: calc(var(--nav-h) + 4rem) 5% 5rem;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 65%);
+    text-align: center;
+  }
+  .about-hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--ivory); margin-bottom: 1rem; }
+  .about-hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+  .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .story-visual {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-visual-inner {
+    font-family: var(--serif); font-size: 5rem; color: rgba(201,168,76,0.15);
+    position: relative; z-index: 1;
+  }
+  .story-visual::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    background: linear-gradient(to top, rgba(201,168,76,0.05), transparent);
+  }
+  .year-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2;
+    background: var(--gold); color: var(--black);
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em;
+    padding: 0.4rem 1rem; border-radius: var(--r);
+  }
+  .story-text h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--ivory); margin-bottom: 1.5rem; }
+  .story-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .story-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .highlight-item { display: flex; align-items: flex-start; gap: 10px; }
+  .highlight-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 8px; flex-shrink: 0; }
+  .highlight-item span { font-size: 0.9rem; color: var(--ivory-dim); }
+
+  /* Values */
+  .values-section { background: var(--deep); }
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .value-card {
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    background: var(--surface);
+    transition: border-color 0.25s;
+  }
+  .value-card:hover { border-color: rgba(201,168,76,0.3); }
+  .value-num { font-family: var(--serif); font-size: 3rem; color: var(--gold-dim); font-weight: 700; line-height: 1; margin-bottom: 0.75rem; }
+  .value-card h3 { font-size: 1.2rem; color: var(--ivory); margin-bottom: 0.75rem; }
+  .value-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* Team */
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .team-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .team-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .team-photo {
+    height: 180px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 3rem; font-weight: 500;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+  }
+  .team-info { padding: 1.4rem; }
+  .team-info h3 { font-size: 1.15rem; color: var(--ivory); margin-bottom: 0.25rem; }
+  .team-role { font-size: 0.82rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+  .team-bio { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; padding-left: 2.5rem; padding-bottom: 3rem; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -2.5rem; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--gold); background: var(--black);
+  }
+  .timeline-item.active .timeline-dot { background: var(--gold); }
+  .timeline-year { font-size: 0.82rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .timeline-title { font-family: var(--serif); font-size: 1.25rem; color: var(--ivory); margin-bottom: 0.5rem; }
+  .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  .about-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+
+  /* ═══════════════════════════════════════
+     SERVICES PAGE
+  ═══════════════════════════════════════ */
+
+  .services-hero {
+    padding: calc(var(--nav-h) + 4rem) 5% 5rem;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .service-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .service-detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-detail-card::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .service-detail-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .sdcard-icon { font-size: 2rem; margin-bottom: 1.25rem; }
+  .sdcard-tag {
+    display: inline-block;
+    background: var(--gold-dim); color: var(--gold);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .service-detail-card h3 { font-size: 1.5rem; color: var(--ivory); margin-bottom: 0.75rem; }
+  .service-detail-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .service-features { list-style: none; }
+  .service-features li {
+    font-size: 0.88rem; color: var(--ivory-dim);
+    padding: 0.4rem 0; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-features li::before { content: '→'; color: var(--gold); font-size: 0.8rem; }
+
+  /* Process */
+  .process-section { background: var(--deep); }
+  .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: var(--border);
+  }
+  .process-step { text-align: center; padding: 0 1rem; position: relative; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.3rem; color: var(--gold);
+    margin: 0 auto 1.5rem;
+    position: relative; z-index: 1;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .process-step:hover .step-num { border-color: var(--gold); background: var(--gold-dim); }
+  .process-step h4 { font-size: 1rem; color: var(--ivory); margin-bottom: 0.5rem; }
+  .process-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2.5rem;
+    transition: transform 0.25s;
+  }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: var(--gold-dim2);
+    transform: scale(1.04);
+  }
+  .pricing-card.featured:hover { transform: scale(1.04) translateY(-4px); }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-badge {
+    display: inline-block; background: var(--gold); color: var(--black);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.2rem 0.8rem; border-radius: 100px; margin-bottom: 1.5rem;
+  }
+  .pricing-name { font-size: 1rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .pricing-price { font-family: var(--serif); font-size: 3rem; color: var(--ivory); line-height: 1; margin-bottom: 0.25rem; }
+  .pricing-period { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .pricing-features { list-style: none; margin-bottom: 2rem; }
+  .pricing-features li {
+    font-size: 0.9rem; color: var(--ivory-dim);
+    padding: 0.55rem 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pricing-features li .check { color: var(--gold); }
+  .pricing-features li .x { color: var(--muted); opacity: 0.5; }
+
+  /* FAQ */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-question {
+    width: 100%; text-align: left; padding: 1.5rem 0;
+    display: flex; align-items: center; justify-content: space-between;
+    background: none; border: none; cursor: pointer;
+    font-family: var(--serif); font-size: 1.15rem; color: var(--ivory);
+    gap: 1rem;
+  }
+  .faq-arrow { color: var(--gold); font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s;
+    font-size: 0.95rem; color: var(--muted); line-height: 1.75;
+  }
+  .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 1.5rem; }
+
+  /* ═══════════════════════════════════════
+     CONTACT PAGE
+  ═══════════════════════════════════════ */
+
+  .contact-hero {
+    padding: calc(var(--nav-h) + 4rem) 5% 5rem;
+    text-align: center;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+  .contact-hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--ivory); margin-bottom: 1rem; }
+  .contact-hero p { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  .contact-info h2 { font-size: 1.8rem; color: var(--ivory); margin-bottom: 1rem; }
+  .contact-info p { color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-detail:last-child { border-bottom: none; }
+  .detail-icon {
+    width: 40px; height: 40px; border-radius: var(--r);
+    background: var(--gold-dim); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .detail-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.25rem; }
+  .detail-value { font-size: 0.95rem; color: var(--ivory); }
+
+  /* Form */
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 3rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label {
+    display: block; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.85rem 1.1rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--sans); font-size: 0.95rem;
+    border-radius: var(--r); outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-group select option { background: var(--surface2); }
+
+  .form-submit { width: 100%; padding: 1rem; font-size: 1rem; }
+
+  .form-success {
+    display: none;
+    text-align: center; padding: 3rem;
+  }
+  .form-success .success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--gold-dim); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin: 0 auto 1.5rem;
+  }
+  .form-success h3 { font-size: 1.8rem; color: var(--ivory); margin-bottom: 0.75rem; }
+  .form-success p { color: var(--muted); }
+
+  /* Offices */
+  .offices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .office-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    transition: border-color 0.25s;
+  }
+  .office-card:hover { border-color: rgba(201,168,76,0.3); }
+  .office-flag { font-size: 1.8rem; margin-bottom: 1rem; }
+  .office-city { font-family: var(--serif); font-size: 1.4rem; color: var(--ivory); margin-bottom: 0.25rem; }
+  .office-country { font-size: 0.82rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .office-address { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ */
+
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 5rem 5% 2.5rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+    max-width: 1200px; margin: 0 auto 4rem;
+  }
+  .footer-brand p { font-size: 0.9rem; color: var(--muted); margin-top: 1.25rem; line-height: 1.75; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ivory); margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.75rem; }
+  .footer-col ul li a {
+    font-size: 0.9rem; color: var(--muted); text-decoration: none; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
+  .footer-socials { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+
+  @media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .service-detail-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .process-steps::before { display: none; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .pricing-card.featured { transform: none; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .offices-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .about-story { grid-template-columns: 1fr; gap: 3rem; }
+    .about-2col { grid-template-columns: 1fr; gap: 4rem; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 4rem 5%; }
+    .nav-links { display: none; }
+    .nav-cta.desktop { display: none; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: 2.6rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .offices-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .contact-form { padding: 2rem; }
+    .story-highlights { grid-template-columns: 1fr; }
+    .about-hero h1 { font-size: 2.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .about-2col { grid-template-columns: 1fr; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="logo" onclick="navigate('home')">
+    <div class="logo-mark">N</div>
+    Nexus Advisory
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About</a></li>
+    <li><a onclick="navigate('services')" id="nav-services">Services</a></li>
+    <li><a onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta desktop" onclick="navigate('contact')">Get Started</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="navigate('home');toggleMenu()" id="mnav-home" class="active">Home</a>
+  <a onclick="navigate('about');toggleMenu()" id="mnav-about">About</a>
+  <a onclick="navigate('services');toggleMenu()" id="mnav-services">Services</a>
+  <a onclick="navigate('contact');toggleMenu()" id="mnav-contact">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">Trusted by 200+ Global Companies</div>
+      <h1>Transforming<br><span class="gold italic">Vision</span> Into<br>Measurable Value</h1>
+      <p class="hero-subtitle">Nexus Advisory Group delivers world-class strategic consulting, digital transformation, and leadership solutions that accelerate growth and build lasting competitive advantage.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" onclick="navigate('contact')">Schedule a Consultation →</a>
+        <a class="btn-outline" onclick="navigate('services')">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- Clients -->
+  <div class="clients-section">
+    <p class="clients-label">Trusted by industry leaders worldwide</p>
+    <div class="clients-grid">
+      <span class="client-logo">Meridian Corp</span>
+      <span class="client-logo">Axiom Global</span>
+      <span class="client-logo">Vantage Group</span>
+      <span class="client-logo">Pinnacle Intl</span>
+      <span class="client-logo">Helix Ventures</span>
+      <span class="client-logo">Ardent Partners</span>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num" data-target="200">0</span>
+        <span class="stat-label">Clients Worldwide</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="18">0</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="94">0</span>
+        <span class="stat-label">% Client Retention</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="45">0</span>
+        <span class="stat-label">Countries Served</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Services -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="eyebrow">What We Do</div>
+        <h2 class="section-title">Strategic Solutions for<br><span class="italic gold">Complex Challenges</span></h2>
+        <p class="section-subtitle">We partner with the world's most ambitious organizations to solve their toughest problems and unlock new opportunities for growth.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">📊</div>
+          <h3>Strategic Management</h3>
+          <p>Comprehensive strategic planning, portfolio management, and corporate governance solutions that position your organization for long-term dominance.</p>
+        </div>
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">🔄</div>
+          <h3>Digital Transformation</h3>
+          <p>End-to-end digital reinvention — from technology roadmaps to AI integration — helping legacy organizations evolve into agile digital enterprises.</p>
+        </div>
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">📈</div>
+          <h3>Financial Advisory</h3>
+          <p>M&A due diligence, capital restructuring, valuation, and investment strategy from former Goldman Sachs and McKinsey practitioners.</p>
+        </div>
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">🌐</div>
+          <h3>Market Expansion</h3>
+          <p>International market entry strategy, competitive analysis, and go-to-market execution to drive revenue in new geographies and verticals.</p>
+        </div>
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">⚙️</div>
+          <h3>Operations Excellence</h3>
+          <p>Supply chain optimization, process re-engineering, and lean transformation that reduce cost while significantly improving delivery quality.</p>
+        </div>
+        <div class="service-card reveal" onclick="navigate('services')">
+          <div class="service-icon">👥</div>
+          <h3>Leadership Development</h3>
+          <p>Executive coaching, organizational design, and talent strategy that builds high-performance cultures capable of sustaining breakthrough results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="eyebrow">Client Voices</div>
+        <h2 class="section-title">Results That Speak<br><span class="italic gold">For Themselves</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Nexus Advisory didn't just give us a strategy deck — they embedded with our team, challenged our assumptions, and delivered a transformation that increased our EBITDA by 34% in 18 months."</p>
+          <div class="testimonial-author">
+            <div class="avatar">JM</div>
+            <div>
+              <div class="author-name">James Morrison</div>
+              <div class="author-role">CEO, Vantage Group International</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The digital transformation roadmap they built was precise, pragmatic, and executable. We launched three new digital revenue streams within a year — something we thought would take five."</p>
+          <div class="testimonial-author">
+            <div class="avatar">SR</div>
+            <div>
+              <div class="author-name">Sophie Reardon</div>
+              <div class="author-role">CTO, Meridian Financial Corp</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Our market entry into Southeast Asia would have taken years without Nexus. Their local insight and strategic rigor cut our time-to-revenue in half and helped us avoid costly missteps."</p>
+          <div class="testimonial-author">
+            <div class="avatar">AK</div>
+            <div>
+              <div class="author-name">Arjun Kapoor</div>
+              <div class="author-role">Managing Director, Axiom Global</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-section reveal">
+    <div class="eyebrow" style="justify-content:center;">Ready to Begin?</div>
+    <h2 class="section-title" style="text-align:center;">Your Next Chapter<br><span class="italic gold">Starts Here</span></h2>
+    <p>Join over 200 companies that have transformed their performance with Nexus Advisory Group.</p>
+    <a class="btn-primary" onclick="navigate('contact')">Book a Free Discovery Call →</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="cursor:default;">
+          <div class="logo-mark">N</div>
+          Nexus Advisory
+        </div>
+        <p>Premier strategic consulting for the world's most ambitious organizations. We combine analytical rigor with real-world pragmatism to deliver outcomes that matter.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('about')">Our Team</a></li>
+          <li><a onclick="navigate('about')">Our Story</a></li>
+          <li><a>Careers</a></li>
+          <li><a>Press & Media</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a onclick="navigate('services')">Strategy</a></li>
+          <li><a onclick="navigate('services')">Digital</a></li>
+          <li><a onclick="navigate('services')">Finance</a></li>
+          <li><a onclick="navigate('services')">Operations</a></li>
+          <li><a onclick="navigate('services')">Leadership</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a>Privacy Policy</a></li>
+          <li><a>Terms of Service</a></li>
+          <li><a>Cookie Policy</a></li>
+          <li><a onclick="navigate('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nexus Advisory Group. All rights reserved.</p>
+      <div class="footer-socials">
+        <span class="social-link">in</span>
+        <span class="social-link">𝕏</span>
+        <span class="social-link">▶</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-hero">
+    <div class="eyebrow" style="justify-content:center;">Our Story</div>
+    <h1>Built on Expertise,<br><span class="italic gold">Driven by Results</span></h1>
+    <p>For 18 years, Nexus Advisory has been the trusted partner of global leaders navigating their most critical moments.</p>
+  </div>
+
+  <!-- Story Section -->
+  <section>
+    <div class="section-inner">
+      <div class="about-story">
+        <div class="story-visual reveal">
+          <div class="story-visual-inner">N</div>
+          <div class="year-badge">Est. 2007</div>
+        </div>
+        <div class="story-text reveal">
+          <div class="eyebrow">Our Origins</div>
+          <h2>A Firm Born From Frontline Experience</h2>
+          <p>Nexus Advisory Group was founded in 2007 by a team of senior partners who had spent their careers inside the world's top consulting firms and Fortune 100 boardrooms. Frustrated by advice that was theoretically sound but operationally hollow, they built a different kind of firm.</p>
+          <p>One where every engagement is led by a senior practitioner — not handed off to junior analysts. Where recommendations are built on deep industry knowledge and tested frameworks, not generic playbooks. Where the measure of success is client outcomes, not slide decks delivered.</p>
+          <div class="story-highlights">
+            <div class="highlight-item"><div class="highlight-dot"></div><span>Founded in London, 2007</span></div>
+            <div class="highlight-item"><div class="highlight-dot"></div><span>Expanded to New York, 2011</span></div>
+            <div class="highlight-item"><div class="highlight-dot"></div><span>$4.2B in client value created</span></div>
+            <div class="highlight-item"><div class="highlight-dot"></div><span>12 industry verticals served</span></div>
+            <div class="highlight-item"><div class="highlight-dot"></div><span>Award-winning culture & talent</span></div>
+            <div class="highlight-item"><div class="highlight-dot"></div><span>ISO 9001:2015 Certified</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Values -->
+  <section class="values-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="eyebrow">What We Stand For</div>
+        <h2 class="section-title">Principles That<br><span class="italic gold">Guide Every Decision</span></h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-num">01</div>
+          <h3>Intellectual Honesty</h3>
+          <p>We tell clients what they need to hear, not what they want to hear. Candid, evidence-based counsel is the foundation of every engagement.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-num">02</div>
+          <h3>Client-First Always</h3>
+          <p>Our success is measured exclusively by our clients' outcomes. We take every decision through the lens of long-term client value.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-num">03</div>
+          <h3>Execution Obsession</h3>
+          <p>Strategy without execution is fiction. We stay engaged through implementation, ensuring that insights translate into measurable impact.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-num">04</div>
+          <h3>Continuous Learning</h3>
+          <p>Our consultants invest hundreds of hours annually in research, certification, and cross-industry knowledge exchange to stay ahead of the curve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="eyebrow">Leadership Team</div>
+        <h2 class="section-title">The Minds Behind<br><span class="italic gold">The Strategy</span></h2>
+        <p class="section-subtitle">Our senior partners bring an average of 22 years of industry and consulting experience across finance, technology, healthcare, and consumer sectors.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo">CE</div>
+          <div class="team-info">
+            <h3>Charles Ellington</h3>
+            <div class="team-role">Founder & Managing Partner</div>
+            <p class="team-bio">Former McKinsey Director. 28 years leading strategy engagements across FTSE 100 and S&P 500 companies globally.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo">AL</div>
+          <div class="team-info">
+            <h3>Amara Levi</h3>
+            <div class="team-role">Partner, Digital & Technology</div>
+            <p class="team-bio">Ex-Bain principal and former Google VP of Strategy. Pioneer in enterprise AI adoption and digital architecture.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo">RH</div>
+          <div class="team-info">
+            <h3>Robert Harrington</h3>
+            <div class="team-role">Partner, Financial Advisory</div>
+            <p class="team-bio">25 years in investment banking and M&A at Goldman Sachs. Led over $18B in transaction advisory globally.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo">MK</div>
+          <div class="team-info">
+            <h3>Maya Kim</h3>
+            <div class="team-role">Partner, Operations & Supply Chain</div>
+            <p class="team-bio">Former Deloitte Managing Director. Specialist in lean transformation and global supply chain optimization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Timeline + Awards -->
+  <section>
+    <div class="section-inner">
+      <div class="about-2col">
+        <div>
+          <div class="eyebrow">Our Journey</div>
+          <h2 class="section-title" style="font-size:2.2rem; margin-bottom:2.5rem;">18 Years of<br><span class="italic gold">Milestones</span></h2>
+          <div class="timeline reveal">
+            <div class="timeline-item active">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2007</div>
+              <div class="timeline-title">Founded in London</div>
+              <p class="timeline-desc">Charles Ellington and four senior partners founded Nexus Advisory with a focus on FTSE 100 strategic transformation.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2011</div>
+              <div class="timeline-title">New York Office Opens</div>
+              <p class="timeline-desc">Expansion into the US market with a flagship office in Midtown Manhattan, doubling headcount within two years.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2015</div>
+              <div class="timeline-title">Digital Practice Launched</div>
+              <p class="timeline-desc">Established our dedicated Digital Transformation practice as enterprise technology strategy became mission-critical.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2019</div>
+              <div class="timeline-title">Asia-Pacific Expansion</div>
+              <p class="timeline-desc">Offices opened in Singapore and Tokyo, enabling full-service client support across three major global regions.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2025</div>
+              <div class="timeline-title">AI Centre of Excellence</div>
+              <p class="timeline-desc">Launched our AI-native advisory division, helping clients harness generative AI and automation for competitive differentiation.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">Recognition</div>
+          <h2 class="section-title" style="font-size:2.2rem; margin-bottom:2.5rem;">Awards &<br><span class="italic gold">Accreditations</span></h2>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="card reveal">
+              <div style="font-size:0.78rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;">Financial Times, 2024</div>
+              <div style="font-family:var(--serif);font-size:1.2rem;color:var(--ivory);">Top 10 Global Management Consulting Firms</div>
+            </div>
+            <div class="card reveal">
+              <div style="font-size:0.78rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;">Forbes, 2023 & 2024</div>
+              <div style="font-family:var(--serif);font-size:1.2rem;color:var(--ivory);">Best Management Consulting Firms in America</div>
+            </div>
+            <div class="card reveal">
+              <div style="font-size:0.78rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;">Vault Consulting 50</div>
+              <div style="font-family:var(--serif);font-size:1.2rem;color:var(--ivory);">Ranked #7 Prestige, #3 Firm Culture</div>
+            </div>
+            <div class="card reveal">
+              <div style="font-size:0.78rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;">Great Place to Work, 2022–2025</div>
+              <div style="font-family:var(--serif);font-size:1.2rem;color:var(--ivory);">Certified Outstanding Employer, 4 Years Running</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="cursor:default;"><div class="logo-mark">N</div>Nexus Advisory</div>
+        <p>Premier strategic consulting for the world's most ambitious organizations.</p>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('about')">Our Team</a></li><li><a>Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a onclick="navigate('services')">Strategy</a></li><li><a onclick="navigate('services')">Digital</a></li><li><a onclick="navigate('services')">Finance</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a onclick="navigate('contact')">Get in Touch</a></li><li><a>London HQ</a></li><li><a>New York</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nexus Advisory Group. All rights reserved.</p>
+      <div class="footer-socials"><span class="social-link">in</span><span class="social-link">𝕏</span><span class="social-link">▶</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     SERVICES PAGE
+═══════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <div class="services-hero">
+    <div class="section-inner">
+      <div class="eyebrow">What We Offer</div>
+      <h1 class="section-title" style="max-width:700px;">Comprehensive Advisory for<br><span class="italic gold">Every Strategic Need</span></h1>
+      <p class="section-subtitle">From boardroom strategy to operational execution, we offer a fully integrated suite of consulting services — delivered by practitioners who have done the work themselves.</p>
+    </div>
+  </div>
+
+  <!-- Service Details -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="eyebrow">Core Practices</div>
+        <h2 class="section-title">Our Service<br><span class="italic gold">Capabilities</span></h2>
+      </div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">📊</div>
+          <div class="sdcard-tag">Strategy</div>
+          <h3>Corporate Strategy & Transformation</h3>
+          <p>We help leadership teams define where to compete, how to win, and how to build the organizational capabilities required to sustain advantage in rapidly evolving markets.</p>
+          <ul class="service-features">
+            <li>Corporate and business unit strategy</li>
+            <li>Portfolio optimization & capital allocation</li>
+            <li>Competitive intelligence & market positioning</li>
+            <li>Strategic planning facilitation</li>
+            <li>Organizational redesign & governance</li>
+          </ul>
+        </div>
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">🔄</div>
+          <div class="sdcard-tag">Digital</div>
+          <h3>Digital Transformation & Technology</h3>
+          <p>We architect and accelerate digital reinvention — from cloud migration and AI enablement to platform business model design — ensuring technology investments deliver measurable business value.</p>
+          <ul class="service-features">
+            <li>Digital strategy & technology roadmapping</li>
+            <li>AI, ML & generative AI implementation</li>
+            <li>Cloud architecture & ERP modernization</li>
+            <li>Data strategy & analytics platforms</li>
+            <li>Cybersecurity & digital risk management</li>
+          </ul>
+        </div>
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">📈</div>
+          <div class="sdcard-tag">Finance</div>
+          <h3>Financial Advisory & Transactions</h3>
+          <p>Rigorous financial analysis and transaction support — from pre-deal due diligence to post-merger integration — delivered by advisors with deep investment banking and corporate finance backgrounds.</p>
+          <ul class="service-features">
+            <li>M&A due diligence & deal advisory</li>
+            <li>Post-merger integration management</li>
+            <li>Corporate restructuring & turnaround</li>
+            <li>Financial modeling & valuation</li>
+            <li>Investor relations strategy</li>
+          </ul>
+        </div>
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">🌐</div>
+          <div class="sdcard-tag">Growth</div>
+          <h3>Market Entry & International Expansion</h3>
+          <p>We provide the market intelligence, regulatory insight, and go-to-market execution that transforms international ambition into profitable, scalable revenue streams.</p>
+          <ul class="service-features">
+            <li>Market sizing & opportunity assessment</li>
+            <li>Regulatory and political risk navigation</li>
+            <li>Partnership & distribution strategy</li>
+            <li>Brand localization & pricing strategy</li>
+            <li>Market entry execution support</li>
+          </ul>
+        </div>
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">⚙️</div>
+          <div class="sdcard-tag">Operations</div>
+          <h3>Operations & Supply Chain Excellence</h3>
+          <p>We deliver operational transformations that reduce cost, improve quality, and build the resilient supply chain capabilities that modern businesses demand.</p>
+          <ul class="service-features">
+            <li>End-to-end process re-engineering</li>
+            <li>Lean & Six Sigma implementation</li>
+            <li>Global supply chain design & optimization</li>
+            <li>Procurement strategy & sourcing</li>
+            <li>Manufacturing & logistics improvement</li>
+          </ul>
+        </div>
+        <div class="service-detail-card reveal">
+          <div class="sdcard-icon">👥</div>
+          <div class="sdcard-tag">People</div>
+          <h3>Leadership & Organizational Effectiveness</h3>
+          <p>We build the human capabilities at the heart of every great organization — from C-suite executive coaching to enterprise-wide culture transformation programs.</p>
+          <ul class="service-features">
+            <li>C-suite executive coaching & development</li>
+            <li>Organizational design & effectiveness</li>
+            <li>Culture assessment & transformation</li>
+            <li>Talent strategy & succession planning</li>
+            <li>Change management & communications</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process-section">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+        <div class="eyebrow" style="justify-content:center;">How We Work</div>
+        <h2 class="section-title">Our Proven<br><span class="italic gold">Engagement Process</span></h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <h4>Discovery</h4>
+          <p>In-depth diagnostic sessions to understand your business context, challenges, and strategic objectives.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <h4>Analysis</h4>
+          <p>Rigorous quantitative and qualitative analysis — market data, financials, competitor mapping, and internal assessment.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <h4>Strategy Design</h4>
+          <p>Co-creation of a bespoke strategic roadmap with clear priorities, milestones, and resource requirements.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <h4>Implementation</h4>
+          <p>Embedded execution support with project management, change management, and stakeholder alignment.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">05</div>
+          <h4>Impact Review</h4>
+          <p>Structured performance measurement and continuous optimization to ensure sustained, measurable results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+        <div class="eyebrow" style="justify-content:center;">Engagement Models</div>
+        <h2 class="section-title">Flexible Pricing<br><span class="italic gold">For Every Need</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">All engagements begin with a complimentary 90-minute discovery call to ensure the right fit and scope.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pricing-name">Advisory</div>
+          <div class="pricing-price">$8,500</div>
+          <div class="pricing-period">per month, 3-month minimum</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Dedicated senior advisor</li>
+            <li><span class="check">✓</span> 8 advisory sessions/month</li>
+            <li><span class="check">✓</span> Strategic review & recommendations</li>
+            <li><span class="check">✓</span> Market intelligence briefings</li>
+            <li><span class="x">–</span> Implementation support</li>
+            <li><span class="x">–</span> Cross-practice collaboration</li>
+          </ul>
+          <a class="btn-outline" style="width:100%;justify-content:center;" onclick="navigate('contact')">Get Started</a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-name">Transformation</div>
+          <div class="pricing-price">$24,000</div>
+          <div class="pricing-period">per month, 6-month engagement</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Senior partner-led team</li>
+            <li><span class="check">✓</span> Unlimited advisory access</li>
+            <li><span class="check">✓</span> Full diagnostic & strategy design</li>
+            <li><span class="check">✓</span> Implementation roadmap</li>
+            <li><span class="check">✓</span> Embedded execution support</li>
+            <li><span class="check">✓</span> Cross-practice collaboration</li>
+          </ul>
+          <a class="btn-primary" style="width:100%;justify-content:center;" onclick="navigate('contact')">Get Started →</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-period">multi-year strategic partnership</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Full C-suite advisory</li>
+            <li><span class="check">✓</span> Dedicated practice teams</li>
+            <li><span class="check">✓</span> Board presentation support</li>
+            <li><span class="check">✓</span> Global delivery capability</li>
+            <li><span class="check">✓</span> 24/7 senior partner access</li>
+            <li><span class="check">✓</span> Annual strategy retreat facilitation</li>
+          </ul>
+          <a class="btn-outline" style="width:100%;justify-content:center;" onclick="navigate('contact')">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--deep);">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+        <div class="eyebrow" style="justify-content:center;">FAQ</div>
+        <h2 class="section-title">Common<br><span class="italic gold">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            How quickly can we get started after the initial call?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">Most engagements can begin within 2–3 weeks of the discovery call. This allows time for contract finalization, team assembly, and initial onboarding. For urgent situations, we can mobilize a team within 5 business days.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Do you work with companies outside the US and UK?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">Yes — we serve clients across 45 countries with offices in London, New York, Singapore, and Tokyo. Approximately 40% of our engagements are international, and we have deep experience navigating cross-border complexity in regulation, culture, and market dynamics.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Who will lead our engagement — senior partners or junior consultants?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">Every engagement is led by a senior partner with a minimum of 15 years of experience. We maintain a strict partner-to-team ratio and do not staff engagements with junior analysts in unsupervised roles. This is a founding principle of how we work.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            What industries do you specialize in?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">Our strongest verticals include Financial Services, Technology & Software, Healthcare & Life Sciences, Consumer & Retail, Industrial & Manufacturing, and Energy & Resources. We also have significant experience in Professional Services, Media, and Real Estate.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            How do you measure and guarantee results?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">At the outset of every engagement, we co-define a precise set of success metrics tied to your specific business objectives. These are tracked transparently throughout the engagement. While we cannot guarantee specific financial outcomes, we stand behind our methodology and offer performance-linked fee structures on qualifying engagements.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="logo" style="cursor:default;"><div class="logo-mark">N</div>Nexus Advisory</div><p>Premier strategic consulting for the world's most ambitious organizations.</p></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('about')">Our Team</a></li><li><a>Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a onclick="navigate('services')">Strategy</a></li><li><a onclick="navigate('services')">Digital</a></li><li><a onclick="navigate('services')">Finance</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a onclick="navigate('contact')">Get in Touch</a></li><li><a>London HQ</a></li><li><a>New York</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Nexus Advisory Group. All rights reserved.</p><div class="footer-socials"><span class="social-link">in</span><span class="social-link">𝕏</span><span class="social-link">▶</span></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-hero">
+    <div class="eyebrow" style="justify-content:center;">Get in Touch</div>
+    <h1>Let's Build Something<br><span class="italic gold">Extraordinary</span></h1>
+    <p>Whether you're ready to start an engagement or just exploring your options, we'd love to have a conversation about your ambitions.</p>
+  </div>
+
+  <!-- Contact Layout -->
+  <section>
+    <div class="section-inner">
+      <div class="contact-layout">
+        <!-- Info -->
+        <div>
+          <h2 style="font-family:var(--serif);color:var(--ivory);font-size:2rem;margin-bottom:1rem;">How Can We<br><span class="italic gold">Help You?</span></h2>
+          <p>Fill in the form and a member of our team will respond within one business day. For urgent matters, please call our main offices directly.</p>
+
+          <div class="contact-detail reveal">
+            <div class="detail-icon">📍</div>
+            <div>
+              <div class="detail-label">Headquarters</div>
+              <div class="detail-value">chapel obili, Cameroon, Yaounde</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="detail-icon">📞</div>
+            <div>
+              <div class="detail-label">Phone (Cameroon)</div>
+              <div class="detail-value">+237652340197</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="detail-icon">📞</div>
+            <div>
+              <div class="detail-label">Phone (New York)</div>
+              <div class="detail-value">+237650715008</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="detail-icon">✉️</div>
+            <div>
+              <div class="detail-label">General Enquiries</div>
+              <div class="detail-value">hello@nexusadvisory.com</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="detail-icon">⏰</div>
+            <div>
+              <div class="detail-label">Business Hours</div>
+              <div class="detail-value">Monday – Friday, 8:00 AM – 7:00 PM GMT / EST</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form reveal">
+          <div id="form-content">
+            <div style="margin-bottom:2rem;">
+              <div class="eyebrow">New Enquiry</div>
+              <h3 style="font-family:var(--serif);font-size:1.7rem;color:var(--ivory);">Send Us a Message</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John" id="f-firstname">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Smith" id="f-lastname">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Business Email</label>
+              <input type="email" placeholder="john.smith@company.com" id="f-email">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Company</label>
+                <input type="text" placeholder="Your Company Name" id="f-company">
+              </div>
+              <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" placeholder="CEO, CFO, Director..." id="f-title">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service of Interest</label>
+              <select id="f-service">
+                <option value="">Select a service area...</option>
+                <option>Corporate Strategy & Transformation</option>
+                <option>Digital Transformation & Technology</option>
+                <option>Financial Advisory & Transactions</option>
+                <option>Market Entry & International Expansion</option>
+                <option>Operations & Supply Chain</option>
+                <option>Leadership & Organizational Effectiveness</option>
+                <option>Other / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tell Us About Your Challenge</label>
+              <textarea placeholder="Briefly describe your situation, goals, or the challenge you're looking to address. The more context you share, the better we can prepare for our conversation..." id="f-message"></textarea>
+            </div>
+            <button class="btn-primary form-submit" onclick="submitForm()">Send Message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            <div class="success-icon">✓</div>
+            <h3>Message Received</h3>
+            <p>Thank you for reaching out to Nexus Advisory Group. A senior team member will review your enquiry and be in touch within one business day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office Cards -->
+      <div style="margin-top:5rem;">
+        <div class="section-header reveal" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center;">Our Offices</div>
+          <h2 class="section-title" style="font-size:2.2rem;">We're <span class="italic gold">Globally Present</span></h2>
+        </div>
+        <div class="offices-grid">
+          <div class="office-card reveal">
+            <div class="office-flag">🇬🇧</div>
+            <div class="office-city">London</div>
+            <div class="office-country">Headquarters</div>
+            <div class="office-address">30 St Mary Axe<br>London, EC3A 8BF<br>United Kingdom<br>+44 (0) 20 7946 0823</div>
+          </div>
+          <div class="office-card reveal">
+            <div class="office-flag">🇺🇸</div>
+            <div class="office-city">New York</div>
+            <div class="office-country">Americas Hub</div>
+            <div class="office-address">1221 Avenue of the Americas<br>New York, NY 10020<br>United States<br>+1 (212) 555 0174</div>
+          </div>
+          <div class="office-card reveal">
+            <div class="office-flag">🇸🇬</div>
+            <div class="office-city">Singapore</div>
+            <div class="office-country">Asia-Pacific</div>
+            <div class="office-address">Marina Bay Financial Centre<br>Tower 2, Level 36<br>Singapore 018983<br>+65 6908 5820</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="logo" style="cursor:default;"><div class="logo-mark">N</div>Nexus Advisory</div><p>Premier strategic consulting for the world's most ambitious organizations.</p></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('about')">Our Team</a></li><li><a>Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a onclick="navigate('services')">Strategy</a></li><li><a onclick="navigate('services')">Digital</a></li><li><a onclick="navigate('services')">Finance</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a onclick="navigate('contact')">Get in Touch</a></li><li><a>London HQ</a></li><li><a>New York</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Nexus Advisory Group. All rights reserved.</p><div class="footer-socials"><span class="social-link">in</span><span class="social-link">𝕏</span><span class="social-link">▶</span></div></div>
+  </footer>
+</div>
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + page);
+    const mnavEl = document.getElementById('mnav-' + page);
+    if (navEl) navEl.classList.add('active');
+    if (mnavEl) mnavEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 100);
+    if (page === 'home') initCounters();
+  }
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // ── SCROLL REVEAL ──
+  function initReveal() {
+    const els = document.querySelectorAll('.page.active .reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => {
+      el.classList.remove('visible');
+      observer.observe(el);
+    });
+  }
+
+  // ── COUNTERS ──
+  function initCounters() {
+    const counters = document.querySelectorAll('#page-home .stat-num[data-target]');
+    counters.forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      let count = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        count = Math.min(count + step, target);
+        counter.textContent = count + (counter.dataset.target == '94' ? '%' : '+');
+        if (count >= target) clearInterval(timer);
+      }, 25);
+    });
+  }
+
+  // ── FAQ ──
+  function toggleFAQ(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── FORM ──
+  function submitForm() {
+    const email = document.getElementById('f-email').value;
+    const name = document.getElementById('f-firstname').value;
+    if (!name || !email) {
+      alert('Please fill in at least your name and email address.');
+      return;
+    }
+    document.getElementById('form-content').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // ── INIT ──
+  window.addEventListener('load', () => {
+    initReveal();
+    initCounters();
+  });
+</script>
+</body>
+</html>
